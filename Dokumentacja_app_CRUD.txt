@@ -1,0 +1,41 @@
+Menedżer Zadań – Aplikacja CRUD
+
+Prosta aplikacja webowa do zarządzania listą zadań z podziałem na kategorie i statusy. Projekt realizuje wszystkie operacje CRUD (dodawanie, wyświetlanie, edytowanie i usuwanie rekordów) z wykorzystaniem relacyjnej bazy danych.
+
+Funkcjonalności
+Dodawanie (Create): Tworzenie nowych zadań z wyborem kategorii z listy
+Wyświetlanie (Read): Lista wszystkich zadań pobrana z bazy danych za pomocą złączenia `JOIN` (wyświetla nazwę kategorii zamiast samego ID).
+Edycja (Update): Zmiana treści zadania, kategorii oraz statusu (*Do zrobienia*, *W trakcie*, *Zrobione*).
+Usuwanie (Delete): Kasowanie zadań z bazy po potwierdzeniu w oknie dialogowym.
+
+Użyte technologie
+Frontend: HTML5, CSS3 (Flexbox)
+Backend: PHP 8 (PDO z przygotowanymi zapytaniami chroniącymi przed SQL Injection)
+Baza danych: MySQL / MariaDB
+Serwer lokalny: XAMPP
+
+Pliki w projekcie
+`database.sql` – struktura bazy danych i przykładowe rekordy.
+`db.php` – plik połączenia z bazą danych przez PDO.
+`index.php` – główny plik aplikacji (obsługa formularzy PHP + widok HTML/CSS).
+`Dokumentacja_app_CRUD.txt` – dokumentacja projektu.
+
+Baza danych (`crud_simple`)
+Baza składa się z dwóch powiązanych tabel w relacji **1:N** (jedna kategoria może mieć wiele zadań):
+
+1. `categories`
+   `id` (INT, PK, AI) – ID kategorii
+   `name` (VARCHAR) – nazwa kategorii (np. Szkoła, Praca, Dom)
+
+2. `tasks`
+   `id` (INT, PK, AI) – ID zadania
+   `title` (VARCHAR) – treść zadania
+   `category_id` (INT, FK) – klucz obcy powiązany z `categories.id`
+   `status` (VARCHAR) – status realizacji zadania
+
+## Jak uruchomić projekt
+1. Włączyć **Apache** i **MySQL** w panelu **XAMPP**.
+2. Skopiować folder z plikami do katalogu `C:\xampp\htdocs\todo_crud\`.
+3. Otworzyć `http://localhost/phpmyadmin/`, przejść do zakładki **SQL**, wkleić kod z pliku `database.sql` i kliknąć **Wykonaj**.
+4. Uruchomić w przeglądarce adres: `http://localhost/todo_crud/index.php`.
+
